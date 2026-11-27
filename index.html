@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мой вишлист</title>
+<meta name="description" content="Семь вещей из моего списка желаний. Фото, артикулы и ссылки на Ozon.">
+<style>
+:root{color-scheme:dark;--bg:#12131a;--surface:#1e202b;--ink:#f5f5fb;--sub:#b8bacb;--line:#383b4b;--accent:#d4c7ff;--on:#21143c;--radius:22px}
+[data-theme=light]{color-scheme:light;--bg:#f3f4ed;--surface:#fff;--ink:#182a21;--sub:#536159;--line:#cdd6cc;--accent:#245238;--on:#fff;--radius:6px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}main{max-width:1190px;margin:auto;padding:22px clamp(16px,5vw,58px) 60px}.top,.filters,.actions,.switch{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.top{justify-content:flex-end;border-bottom:1px solid var(--line);padding-bottom:18px}.switch button,.filters button,.copy{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:8px 14px;border-radius:var(--radius);min-height:44px}.switch button[aria-pressed=true],.filters button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}.hero{padding:clamp(32px,7vw,80px) 0 25px}h1{font-size:clamp(3rem,9vw,7rem);line-height:.97;margin:0;letter-spacing:-.085em}h1 span{color:var(--accent)}.hero p,.reason{color:var(--sub)}.hero p{margin:20px 0 0}.filters{margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}.card[hidden]{display:none}.photo{display:block;aspect-ratio:4/3;background:#fff;overflow:hidden}.photo img{display:block;width:100%;height:100%;object-fit:contain}.details{padding:19px;display:flex;flex:1;flex-direction:column}.category{color:var(--accent);font-size:.875rem;font-weight:650}h2{font-size:1.3rem;line-height:1.2;margin:7px 0 0}.reason{margin:12px 0 18px}.actions{margin-top:auto}.copy{font-variant-numeric:tabular-nums;font-size:.9rem}.ozon{color:var(--on);background:var(--accent);border-radius:var(--radius);text-decoration:none;padding:10px 14px;font-weight:650}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 16px;background:var(--accent);color:var(--on);border-radius:var(--radius)}.toast:empty{display:none}
+[data-theme=light] h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.07em}[data-theme=light] h1 span{font-style:italic}[data-theme=light] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}[data-theme=light] .card{display:grid;grid-template-columns:40% 1fr}[data-theme=light] .card[hidden]{display:none}[data-theme=light] .photo{aspect-ratio:auto}[data-theme=light] .details{padding:16px}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}[data-theme=light] .grid{grid-template-columns:1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}.top{justify-content:flex-start}[data-theme=light] .card{grid-template-columns:1fr}[data-theme=light] .photo{aspect-ratio:4/3}}
+.gift-note{margin-top:28px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="switch" role="group" aria-label="Оформление"><button data-theme-choice="dark" aria-pressed="true">Графит</button><button data-theme-choice="light" aria-pressed="false">Каталог</button></div></header>
+<section class="hero"><h1>Мой <span>вишлист</span></h1><p>Что я хочу и почему выбрал именно это.</p></section>
+<nav class="filters" aria-label="Категории товаров"></nav>
+<section class="grid" aria-label="Список товаров"></section>
+<footer class="gift-note">Если хотите, можете подарить что-нибудь от себя. Я буду рад любому подарку!</footer>
+<p class="toast" role="status"></p>
+</main>
+<script>
+const products = [
+  ['5691923287','Аксессуары','Наручные кварцевые часы','Выглядят офигенно. Да и пора уже завести свои наручные часы — годы-то идут.'],
+  ['3244936976','Аксессуары','Браслет с крестиками','Крестики на браслете прям зацепили. Свои украшения я растерял, и с этого браслета хочется снова начать их носить.'],
+  ['1777091647','Аксессуары','Цепочка ЮвиLove с крестиком, 60 см','Из той же серии, что и браслет. Просто захотелось снова носить что-нибудь на шее, и этот крестик мне понравился.'],
+  ['5754524743','Аксессуары','Мужские перчатки Best Price','Чтобы руки на улице не мёрзли. Тут всё просто.'],
+  ['2853067866','Для телефона','Чехол Soft Touch для Google Pixel 7','Просто классный чехол для моего Pixel. Увидел и захотел.'],
+  ['1835664621','Для телефона','Пауэрбанк Hoco J102, 10 000 мА·ч','Мой нынешний пауэрбанк — говно. Пора уже взять нормальный.'],
+  ['6413274514','Продукты','Финики Захеди, 1 кг','Ну вы сами знаете, как я люблю финики. Тут всё объясняет уже сам килограмм.']
+];
+const grid = document.querySelector('.grid');
+const filters = document.querySelector('.filters');
+const toast = document.querySelector('.toast');
+let statusTimer;
+products.forEach(([id, category, title, reason], index) => {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.dataset.category = category;
+  const url = 'https://www.ozon.ru/product/' + id + '/';
+  card.innerHTML = `<a class="photo" href="${url}" target="_blank" rel="noopener"><img src="img/${index}.webp" alt="${title}" loading="${index < 3 ? 'eager' : 'lazy'}"></a><div class="details"><div class="category">${category}</div><h2>${title}</h2><p class="reason">${reason}</p><div class="actions"><a class="ozon" href="${url}" target="_blank" rel="noopener" aria-label="На Ozon — ${title}">На Ozon</a><button class="copy" aria-label="Скопировать артикул ${id}">${id}</button></div></div>`;
+  card.querySelector('.copy').addEventListener('click', async () => {
+    clearTimeout(statusTimer);
+    try {
+      await navigator.clipboard.writeText(id);
+      toast.textContent = 'Артикул скопирован';
+    } catch {
+      toast.textContent = 'Артикул ' + id;
+    }
+    statusTimer = setTimeout(() => toast.textContent = '', 2500);
+  });
+  grid.append(card);
+});
+['Все', ...new Set(products.map(product => product[1]))].forEach(category => {
+  const button = document.createElement('button');
+  button.textContent = category;
+  button.setAttribute('aria-pressed', category === 'Все');
+  button.addEventListener('click', () => {
+    for (const filter of filters.children) filter.setAttribute('aria-pressed', filter === button);
+    for (const card of grid.children) card.hidden = category !== 'Все' && card.dataset.category !== category;
+  });
+  filters.append(button);
+});
+const themes = document.querySelectorAll('[data-theme-choice]');
+for (const button of themes) button.addEventListener('click', () => {
+  document.documentElement.dataset.theme = button.dataset.themeChoice;
+  for (const option of themes) option.setAttribute('aria-pressed', option === button);
+});
+</script>
+</body>
+</html>
